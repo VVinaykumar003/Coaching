@@ -1,0 +1,357 @@
+{
+  "info": {
+    "name": "Coaching Website Backend API",
+    "description": "Postman collection for the Coaching Website backend. Import this file into Postman and use the collection variables to run and test the API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Admin Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"adminId\": \"admin@example.com\",\n  \"password\": \"yourPassword123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/admin-login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "admin-login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Admin Password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"newPassword\": \"newStrongPassword123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/update-password",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "update-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Testimonial",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Jane Doe",
+              "type": "text"
+            },
+            {
+              "key": "message",
+              "value": "This coaching program changed my life!",
+              "type": "text"
+            },
+            {
+              "key": "rating",
+              "value": 5,
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/testimonials/add-testimonial",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "testimonials",
+            "add-testimonial"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Testimonials",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/testimonials/all-testimonials",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "testimonials",
+            "all-testimonials"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Testimonial",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/testimonials/delete-testimonial/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "testimonials",
+            "delete-testimonial",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "testimonial_id_here"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Testimonial",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Name\",\n  \"message\": \"Updated message\",\n  \"rating\": 4\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/testimonials/update-testimonial/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "testimonials",
+            "update-testimonial",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "testimonial_id_here"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Course",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "courseName",
+              "value": "Time Management",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "A practical course on improving productivity.",
+              "type": "text"
+            },
+            {
+              "key": "category",
+              "value": "Productivity",
+              "type": "text"
+            },
+            {
+              "key": "redirectLink",
+              "value": "https://example.com/course/time-management",
+              "type": "text"
+            },
+            {
+              "key": "thumbnail",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/course/add-course",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "course",
+            "add-course"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Courses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/course/get-all-courses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "course",
+            "get-all-courses"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Blog",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "My First Blog Post",
+              "type": "text"
+            },
+            {
+              "key": "content",
+              "value": "This is the content of my blog post.",
+              "type": "text"
+            },
+            {
+              "key": "coverImage",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/blog/add-blog",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "blog",
+            "add-blog"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Blogs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/blog/get-all-blogs",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "blog",
+            "get-all-blogs"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+import React from 'react'
+import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom';
+
+const Header = () => {
+  const navigate = useNavigate();
+
+  const handleLoginClick = () => {
+    navigate('/login');
+  };
+
+  const closeMenu = () => {
+    const toggle = document.getElementById('navbar-1-toggle');
+    if (toggle) toggle.checked = false;
+    document.activeElement.blur();
+  };
+
+  // const closeDropdown = () => {
+  //   const dropdown = document.getElementById('courses-desktop-dropdown');
+  //   if (dropdown) dropdown.removeAttribute('open');
+  //   document.activeElement.blur();
+  // };
+
+  // Tailwind classes for a sleek animated blue line hover effect
+  const navLinkStyle = "relative font-medium hover:text-primary focus:!bg-transparent active:!bg-transparent focus:!text-primary active:!text-primary transition-colors after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-primary after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-left px-6 text-md font-semibold";
+
+  return (
+    <>
+      <div className="bg-brand-gradient text-white text-center py-2 sm:py-2.5 text-xs sm:text-sm font-bold px-2 sm:px-4 tracking-wide shadow-inner flex flex-col lg:flex-row justify-center items-center gap-1 lg:gap-3">
+        <span>"Crack JEE & NEET with Raipur's Most Transparent Hybrid Coaching."</span>
+        <span className="hidden lg:inline text-white/60">|</span>
+        <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-3">
+          <a href="tel:+918770459007" className="hover:text-white/80 transition-colors">📞 8770459007 / 966923800</a>
+          <span className="hidden sm:inline text-white/60">|</span>
+          <a href="mailto:kunal@eunoiaeducation.in" className="hover:text-white/80 transition-colors">✉️ kunal@eunoiaeducation.in</a>
+        </div>
+      </div>
+   <header className="max-lg:collapse bg-base-100/95 backdrop-blur-md shadow-sm border-b border-base-200/50 w-full sticky top-0 z-50 transition-all duration-300">
+  <input id="navbar-1-toggle" className="peer hidden" type="checkbox" />
+  <label htmlFor="navbar-1-toggle" className="fixed inset-0 hidden max-lg:peer-checked:block"></label>
+  <div className="collapse-title navbar">
+    <div className="navbar-start lg:gap-2">
+      <label htmlFor="navbar-1-toggle" className="btn btn-ghost btn-sm lg:hidden pr-1">
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /></svg>
+      </label>
+      <Link to="/" className="btn btn-ghost hover:bg-transparent focus:bg-transparent focus:border-none focus:text-primary border-none px-1 -ml-1">
+        <img src="/kunal_logo_ee1.png" alt="Eunoia Education Logo" className="h-15 md:h-25 w-auto " />
+      </Link>
+    </div>
+    <div className="navbar-center hidden lg:flex">
+      <ul className="menu menu-horizontal px-4  ">
+        <li><Link to="/" className={navLinkStyle} onClick={() => document.activeElement.blur()}>Home</Link></li>
+        <li><Link to="/about" className={navLinkStyle} onClick={() => document.activeElement.blur()}>About</Link></li>
+        <li>
+          <Link to="/courses" className={navLinkStyle} onClick={() => document.activeElement.blur()}>Courses</Link>
+          {/* <details id="courses-desktop-dropdown">
+            <summary className={navLinkStyle}>Courses</summary>
+            <ul className="p-2 bg-base-100 shadow-xl rounded-box w-48 z-10 border border-base-200">
+              <li><Link to="/courses?category=Physics" className={navLinkStyle} onClick={closeDropdown}>Physics</Link></li>
+              <li><Link to="/courses?category=Chemistry" className={navLinkStyle} onClick={closeDropdown}>Chemistry</Link></li>
+              <li><Link to="/courses?category=Mathematics" className={navLinkStyle} onClick={closeDropdown}>Mathematics</Link></li>
+            </ul>
+          </details> */}
+        </li>
+        <li><Link to="/features" className={navLinkStyle} onClick={() => document.activeElement.blur()}>Features</Link></li>
+        <li><Link to="/blog" className={navLinkStyle} onClick={() => document.activeElement.blur()}>Blog</Link></li>
+        <li><Link to="/contact" className={navLinkStyle} onClick={() => document.activeElement.blur()}>Contact</Link></li>
+      </ul>
+    </div>
+    <div className="navbar-end gap-2 pr-2">
+      {/* <button className="btn btn-ghost hidden sm:inline-flex" onClick={handleLoginClick}>Log In</button> */}
+      <button className="btn btn-sm md:btn-md border-none bg-brand-gradient shadow-brand-glow hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(0,188,212,0.7)] transition-all duration-300">Enroll Now</button>
+    </div>
+  </div>
+
+  <div className="collapse-content lg:hidden z-1">
+    <ul className="menu">
+      <li><Link to="/" className={navLinkStyle} onClick={closeMenu}>Home</Link></li>
+      <li><Link to="/about" className={navLinkStyle} onClick={closeMenu}>About</Link></li>
+      <li>
+         <Link to="/courses" className={navLinkStyle} onClick={closeMenu}>Courses</Link>
+
+        {/* <button className="pointer-events-none font-semibold text-base-content/50">Courses</button>
+        <ul>
+          <li><Link to="/courses?category=Physics" className={`${navLinkStyle} py-2`} onClick={closeMenu}>Physics</Link></li>
+          <li><Link to="/courses?category=Chemistry" className={`${navLinkStyle} py-2`} onClick={closeMenu}>Chemistry</Link></li>
+          <li><Link to="/courses?category=Mathematics" className={`${navLinkStyle} py-2`} onClick={closeMenu}>Mathematics</Link></li>
+        </ul> */}
+      </li>
+      <li><Link to="/features" className={navLinkStyle} onClick={closeMenu}>Features</Link></li>
+      <li><Link to="/blog" className={navLinkStyle} onClick={closeMenu}>Blog</Link></li>
+      <li><Link to="/contact" className={navLinkStyle} onClick={closeMenu}>Contact</Link></li>
+      {/* <li className="mt-2 sm:hidden">
+        <button 
+          className="btn btn-outline btn-primary btn-sm w-full" 
+          onClick={() => {
+            handleLoginClick();
+            closeMenu();
+          }}
+        >
+          Log In
+        </button>
+      </li> */}
+    </ul>
+  </div>
+</header>
+    </>
+  )
+}
+
+export default Header

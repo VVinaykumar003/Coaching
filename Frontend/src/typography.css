@@ -1,0 +1,75 @@
+/* Global Typography & Heading Hierarchy System */
+
+/* 1. Font Selection: Inter (Sans-Serif) with weights 400, 500, 600, 700 */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* 3. Color Palette */
+    --color-heading: #1C1D1F;
+    --color-body: #3B3C3E;
+    --color-muted: #6A6F73;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--color-body);
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* 5. Alignment & Spacing Reset */
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-heading);
+    line-height: 1.2;
+    margin-top: 0;
+  }
+
+  /* 2. Scaling System & 4. Responsive Rules (Mobile First) */
+  h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  h4 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  /* Desktop Scaling (Scales up by ~15-20% from mobile) */
+  @screen md {
+    h1 { font-size: 40px; }
+    h2 { font-size: 32px; }
+    h3 { font-size: 24px; }
+  }
+
+  /* Helper classes for specific UI texts */
+  .text-small {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+  
+  .text-medium {
+    font-weight: 500;
+  }
+}
